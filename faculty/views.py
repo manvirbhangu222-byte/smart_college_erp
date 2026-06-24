@@ -55,7 +55,7 @@ def mark_attendance(request):
                     status=status
                 )
 
-        return redirect('faculty_attendance')
+        return redirect('mark_attendance')
 
     # Show saved attendance
     attendance_records = Attendance.objects.all().order_by('-date')
@@ -135,7 +135,7 @@ def performance_analytics(request):
 
         present_classes = Attendance.objects.filter(
             student=student,
-            status=True
+            status='Present'
         ).count()
 
         attendance_percentage = (
@@ -287,7 +287,7 @@ def download_analytics_pdf(request):
 
         present_classes = Attendance.objects.filter(
             student=student,
-            status=True
+            status='Present'
         ).count()
 
         attendance_percentage = (

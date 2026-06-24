@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-face_image = models.ImageField(upload_to='student_faces/', null=True, blank=True)
+
 class Student(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     roll_no = models.CharField(max_length=20, unique=True)

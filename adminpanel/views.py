@@ -149,7 +149,7 @@ def student_create(request):
 
                 section=request.POST.get('section'),
 
-                face_image=request.FILES.get('face_image')
+                
 
             )
 

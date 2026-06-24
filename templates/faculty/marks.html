@@ -73,7 +73,18 @@ color:black;
 
 </table>
 
-<button class="btn btn-warning w-100 mt-3">Save Marks</button>
+<div class="d-flex gap-2 mt-3">
+
+    <button class="btn btn-warning flex-fill">
+        Save Marks
+    </button>
+
+    <a href="{% url 'faculty_dashboard' %}"
+       class="btn btn-secondary flex-fill">
+       ← Dashboard
+    </a>
+
+</div>
 
 </form>
 <hr class="mt-5 mb-4">
