@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Smart College ERP{% endblock %}</title>
+</head>
+<body style="margin:0; font-family: Arial; background:#f4f6f8;">
+
+    <!-- HEADER -->
+    <div style="background:#1e293b; color:white; padding:15px;">
+        <h2 style="margin:0;">🎓 Smart College ERP System</h2>
+    </div>
+
+    <!-- NAVBAR -->
+    <div style="background:#334155; padding:10px;">
+        <a href="/" style="color:white; margin-right:15px;">Home</a>
+        <a href="#" style="color:white; margin-right:15px;">Students</a>
+        <a href="#" style="color:white; margin-right:15px;">Faculty</a>
+        <a href="#" style="color:white;">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div style="padding:20px;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "student/base.html" %}
+{% block content %}
+
+<h3 class="mb-4">📢 Announcements</h3>
+
+{% for n in announcements %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ n.title }}</h5>
+        <small class="text-muted">{{ n.date }}</small>
+        <p class="mt-2">{{ n.msg }}</p>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

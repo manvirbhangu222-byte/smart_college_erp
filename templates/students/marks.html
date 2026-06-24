@@ -1,0 +1,25 @@
+{% extends "student/base.html" %}
+{% block content %}
+
+<h3 class="mb-4">📄 Subject-wise Marks</h3>
+
+<table class="table table-bordered text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Max</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in marks %}
+        <tr>
+            <td>{{ m.subject }}</td>
+            <td>{{ m.marks }}</td>
+            <td>{{ m.max }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-4">
+
+    <!-- PAGE TITLE -->
+    <h2 class="text-center mb-4 fw-bold text-primary">
+        AI-Based Student Performance Analytics
+    </h2>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center border-0"
+                 style="border-radius:18px;">
+                <h5 class="text-muted">Total Students</h5>
+                <h2 class="fw-bold text-primary">
+                    {{ analytics|length }}
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center border-0"
+                 style="border-radius:18px;">
+                <h5 class="text-muted">AI Monitoring</h5>
+                <h2 class="text-success fw-bold">
+                    Active ✔
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center border-0"
+                 style="border-radius:18px;">
+                <h5 class="text-muted">Analytics Status</h5>
+                <h2 class="text-info fw-bold">
+                    Live 📊
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PDF BUTTON -->
+    <div class="d-flex justify-content-end mb-3">
+        <a href="{% url 'download_analytics_pdf' %}"
+           class="btn btn-primary shadow">
+            📄 Download AI Analytics PDF
+        </a>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="row mb-5">
+
+        <!-- MARKS CHART -->
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 p-4"
+                 style="border-radius:20px;">
+
+                <h5 class="text-center mb-3 fw-bold text-primary">
+                    📊 Average Marks Analysis
+                </h5>
+
+                <canvas id="marksChart"></canvas>
+
+            </div>
+        </div>
+
+        <!-- ATTENDANCE CHART -->
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 p-4"
+                 style="border-radius:20px;">
+
+                <h5 class="text-center mb-3 fw-bold text-success">
+                    📈 Attendance Performance
+                </h5>
+
+                <canvas id="attendanceChart"></canvas>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DETAILED ANALYSIS -->
+    <div class="card shadow-lg border-0 p-4"
+         style="border-radius:20px;">
+
+        <h3 class="text-primary fw-bold mb-3">
+            🔍 AI-Powered Detailed Risk Analysis
+        </h3>
+
+        <p class="text-muted mb-4">
+            This section identifies academic performance trends,
+            attendance patterns, and students requiring intervention
+            using AI-driven analytics logic.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle text-center">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Attendance %</th>
+                        <th>Marks</th>
+                        <th>AI Risk</th>
+                        <th>Trend</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for d in analytics %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ d.student }}
+                        </td>
+
+                        <td>
+                            {{ d.attendance }}%
+                        </td>
+
+                        <td>
+                            {{ d.marks }}
+                        </td>
+
+                        <!-- RISK -->
+                        <td>
+
+                            <span class="badge bg-{{ d.color }} p-2">
+                                {{ d.risk }}
+                            </span>
+
+                            {% if d.alert %}
+                                <div class="text-danger small mt-2 fw-semibold">
+                                    ⚠ {{ d.alert }}
+                                </div>
+                            {% endif %}
+
+                        </td>
+
+                        <!-- TREND -->
+                        <td>
+
+                            {% if d.trend == "Improving" %}
+                                <span class="badge bg-success p-2">
+                                    📈 Improving
+                                </span>
+
+                            {% elif d.trend == "Declining" %}
+                                <span class="badge bg-danger p-2">
+                                    📉 Declining
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-secondary p-2">
+                                    ➖ Stable
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script>
+
+const names = JSON.parse('{{ names|escapejs }}');
+const marks = JSON.parse('{{ marks|escapejs }}');
+const attendance = JSON.parse('{{ attendance|escapejs }}');
+
+
+// ======================
+// MARKS BAR CHART
+// ======================
+
+const marksCtx = document.getElementById('marksChart');
+
+new Chart(marksCtx, {
+
+    type: 'bar',
+
+    data: {
+        labels: names,
+
+        datasets: [{
+
+            label: 'Average Marks',
+
+            data: marks,
+
+            backgroundColor: [
+                '#4e73df',
+                '#1cc88a',
+                '#36b9cc',
+                '#f6c23e',
+                '#e74a3b',
+                '#858796'
+            ],
+
+            borderRadius: 10
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        animation: {
+            duration: 2000
+        },
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: 'black',
+
+                    font: {
+                        size: 14
+                    }
+
+                }
+            }
+        }
+    }
+});
+
+
+// ======================
+// ATTENDANCE LINE CHART
+// ======================
+
+const attendanceCtx = document.getElementById('attendanceChart');
+
+new Chart(attendanceCtx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: names,
+
+        datasets: [{
+
+            label: 'Attendance Percentage',
+
+            data: attendance,
+
+            borderColor: '#1cc88a',
+
+            backgroundColor: 'rgba(28,200,138,0.2)',
+
+            fill: true,
+
+            tension: 0.4,
+
+            pointRadius: 5
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        animation: {
+            duration: 2000
+        },
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: 'black',
+
+                    font: {
+                        size: 14
+                    }
+
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "student/base.html" %}
+{% block content %}
+
+<h3 class="mb-4">🗓 Attendance Overview</h3>
+
+{% for a in attendance %}
+<div class="mb-3">
+    <strong>{{ a.subject }}</strong>
+    <div class="progress">
+        <div class="progress-bar bg-success" style="width: {{ a.percent }}%">
+            {{ a.percent }}%
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
